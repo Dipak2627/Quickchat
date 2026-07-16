@@ -63,5 +63,5 @@ When the application runs:
 5. Start the application  
 
 ```bash
-git clone https://github.com/Nitesh-kumar-jha-2002/Quickchat.git
+git clone https://github.com/Dipak2627/Quickchat.git
 cd Quickchat
