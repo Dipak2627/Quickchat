@@ -1,8 +1,11 @@
+
+
+
 import express from "express";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import cors from "cors";
-
+import dns from "dns";
 import path from "path";
 
 import { connectDB } from "./lib/db.js";
@@ -13,14 +16,18 @@ import { app, server } from "./lib/socket.js";
 
 dotenv.config();
 
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
 const PORT = process.env.PORT;
+
+
 const __dirname = path.resolve();
 
 app.use(express.json());
 app.use(cookieParser());
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.NODE_ENV === "production" ? true : "http://localhost:5173",
     credentials: true,
     methods:["GET","POST"],
   })
